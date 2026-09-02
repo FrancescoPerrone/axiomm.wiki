@@ -50,7 +50,7 @@ APIs) is defined by the author and will be filled in as the package matures.
 | Plugin discovery (entry points) | ✅ Chunk 13 — `load_plugins()` discovers `axiomm.readers` / `axiomm.writers` entry points; broken plugins logged + skipped (Phase 3.2) |
 | Generic HDF5 schema-driven reader | ✅ Chunk 14 — `GenericHDF5MapReader` + `HDF5MapSchema` + `HDF5MapCalibration`; shared `hdf5_helpers` primitives (Phase 3.3) |
 | Calibration provenance + resolution ladder | ✅ Phase 4 (Chunks 15–19) — `CalibrationSource` / `ConversionMode` / `ResolvedValue`, named legacy preset, explicit `roi_limit_units` + `pixel_size_um` / `field_width_um`, default mode `generic`, per-value provenance on `signal.metadata.AXIOMM.calibration` |
-| **Stage two — analysis suite** | 🚧 in progress — S0 + decomposition + clustering + mineralogy reference + peak identification + k-factors + Cliff-Lorimer quantification done; the quantification reliability gate (S3c-3) next. Not yet a user-facing workflow — see [[Roadmap]] |
+| **Stage two — analysis suite** | 🚧 in progress — S0 + decomposition + clustering + mineralogy reference + peaks + k-factors + Cliff-Lorimer quantification + reliability gate done; structural matching + labels (S3d) next. Not yet a user-facing workflow — see [[Roadmap]] |
 | Public API          | Not yet stable — do not depend on internals                  |
 | Licence             | PolyForm Noncommercial 1.0.0                                 |
 

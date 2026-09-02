@@ -87,8 +87,8 @@ print({k: round(v, 1) for k, v in qr.wt_percent_oxide.items()})
 > composition: a GMM cluster mean can pool mixed pixels, and low-count
 > elements are unreliable. Distinguishing quantitative from
 > exploratory-only results — and flagging elements *below the
-> quantification limit* — is a separate reliability step still in
-> development (see [[Roadmap]]).
+> quantification limit* — is what the reliability gate
+> (`assess_reliability`) does; see the full guide.
 
 See **[`docs/user/analysis.md`](https://github.com/FrancescoPerrone/axiomm/blob/main/docs/user/analysis.md)**
 for every tool, its payload structure, and the file adapters.

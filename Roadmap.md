@@ -163,8 +163,8 @@ user-defined `axiomm.pipeline`. Design:
 | S3b | `analysis.peaks` — peak identification / net intensity (standalone)   | ✅ done |
 | S3c-1 | `quant.kfactors` — theoretical Cliff-Lorimer k-factors (xraylib) | ✅ done |
 | S3c-2 | `quant.cliff_lorimer` — net intensities + k-factors → wt%        | ✅ done |
-| S3c-3 | `quant.reliability` — reliability gate (cluster means not auto-quantitative) | ⬜ next |
-| S3d | `mineralogy.match` — structural matching + layered labels            | ⬜       |
+| S3c-3 | `quant.reliability` — reliability gate (cluster means not auto-quantitative) | ✅ done |
+| S3d | `mineralogy.match` — structural matching + layered labels            | ⬜ next  |
 | S4 | `reporting` — spectrum / phase-map / hub, and dataset validation      | ⬜       |
 | S5 | `axiomm.pipeline` — user-composed tool composition                    | ⬜       |
 | S6 | Second backends: UMAP, HDBSCAN                                         | ⬜       |
@@ -209,6 +209,15 @@ provenance-tagged mineral library (44 endmembers incl. a silicate-glass
 endmember) and per-element X-ray/chemical data; the reference owns O/Br/I
 exclusion and normalized cation-vector construction. Registered as
 `minerals_default_v1`; users can supply their own.
+
+**S3c-3 done — S3c complete.** The quantification **reliability gate**
+closes the glass/K review: a cluster mean is never automatically a
+validated composition. Clustering now also reports each cluster's
+within-cluster spectral heterogeneity and total counts; the gate flags
+elements below a reliable count as *below the quantification limit* and
+marks mixed or undercounted clusters *exploratory-only*, with reasons.
+It flags and diagnoses; it does not assert a single physical cause, and
+the raw numbers are left untouched. All thresholds are the user's to set.
 
 **S3c-2 done.** `axiomm.analysis.quant.quantify` turns per-line net
 intensities into **element and oxide weight percents** using the
