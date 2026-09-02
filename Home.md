@@ -10,11 +10,13 @@ APIs) is defined by the author and will be filled in as the package matures.
 
 ## Where to start
 
-- **[[Tools]]** — the list of tools currently available inside AXIOMM.
-  Today the only user-runnable tool is the converter; the **analysis
-  suite** (stage two) is under construction — see [[Roadmap]].
+- **[[Tools]]** — the list of tools currently available inside AXIOMM:
+  the converter, plus the stage-two **analysis** tools (usable standalone;
+  not yet a single workflow) — see [[Roadmap]].
 - **[[Converter]]** — what AXIOMM's converter tool is for, what it can do
   today, what it cannot yet do.
+- **[[Analysis]]** — the stage-two analysis tools (decomposition, clustering,
+  peaks, mineralogy, quantification), with runnable examples.
 - **[[Converter-Architecture]]** — how the converter is structured and why.
 - **[[Known-Issues]]** — user-facing traps across AXIOMM (the legacy x/y
   swap, ROI shape mismatch on real files, the lazy/manifest no-ops, the

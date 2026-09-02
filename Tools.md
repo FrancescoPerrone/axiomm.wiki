@@ -12,6 +12,7 @@ tool, its current state, and where to read more.
 | Tool       | Module                       | Status                  | Entry point                  | Documentation     |
 |------------|------------------------------|-------------------------|------------------------------|-------------------|
 | Converter  | `axiomm.io.converters`       | Phase 0 complete (pre-alpha) | `convert_file(input_path, …)` | **[[Converter]]** |
+| Analysis suite | `axiomm.analysis.*`      | In progress (tools usable standalone) | `decompose`, `GMMClusterer`, `NetIntensityMeasurer`, `compute_k_factors`, `quantify` | **[[Analysis]]** |
 
 ## Conventions
 
