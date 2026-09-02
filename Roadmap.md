@@ -162,8 +162,8 @@ user-defined `axiomm.pipeline`. Design:
 | S3a | `mineralogy.reference` — provenance-tagged mineral library (O-excluded) | ✅ done |
 | S3b | `analysis.peaks` — peak identification / net intensity (standalone)   | ✅ done |
 | S3c-1 | `quant.kfactors` — theoretical Cliff-Lorimer k-factors (xraylib) | ✅ done |
-| S3c-2 | `quant.cliff_lorimer` — net intensities + k-factors → wt%        | ⬜ next  |
-| S3c-3 | `quant.reliability` — reliability gate (cluster means not auto-quantitative) | ⬜   |
+| S3c-2 | `quant.cliff_lorimer` — net intensities + k-factors → wt%        | ✅ done |
+| S3c-3 | `quant.reliability` — reliability gate (cluster means not auto-quantitative) | ⬜ next |
 | S3d | `mineralogy.match` — structural matching + layered labels            | ⬜       |
 | S4 | `reporting` — spectrum / phase-map / hub, and dataset validation      | ⬜       |
 | S5 | `axiomm.pipeline` — user-composed tool composition                    | ⬜       |
@@ -209,6 +209,14 @@ provenance-tagged mineral library (44 endmembers incl. a silicate-glass
 endmember) and per-element X-ray/chemical data; the reference owns O/Br/I
 exclusion and normalized cation-vector construction. Registered as
 `minerals_default_v1`; users can supply their own.
+
+**S3c-2 done.** `axiomm.analysis.quant.quantify` turns per-line net
+intensities into **element and oxide weight percents** using the
+Cliff-Lorimer ratio with the theoretical k-factors — the step that makes
+the numbers quantitative rather than raw counts. Iron is reported as FeO
+(EDS cannot resolve its oxidation state), halogens as elements. It reports
+the numbers only; deciding which of those numbers are trustworthy is the
+next step (S3c-3).
 
 **S3c-1 done.** Quantification lives in a general `axiomm.analysis.quant`
 subpackage (EDS wt% quantification is not mineral-specific). The first
