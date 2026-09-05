@@ -164,8 +164,8 @@ user-defined `axiomm.pipeline`. Design:
 | S3c-1 | `quant.kfactors` — theoretical Cliff-Lorimer k-factors (xraylib) | ✅ done |
 | S3c-2 | `quant.cliff_lorimer` — net intensities + k-factors → wt%        | ✅ done |
 | S3c-3 | `quant.reliability` — reliability gate (cluster means not auto-quantitative) | ✅ done |
-| S3d | `mineralogy.match` — structural matching + layered labels            | ⬜ next  |
-| S4 | `reporting` — spectrum / phase-map / hub, and dataset validation      | ⬜       |
+| S3d | `mineralogy.match` — exploratory mineral matching (candidate rankings) | ✅ done |
+| S4 | `reporting` — spectrum / phase-map / hub, and dataset validation      | ⬜ next  |
 | S5 | `axiomm.pipeline` — user-composed tool composition                    | ⬜       |
 | S6 | Second backends: UMAP, HDBSCAN                                         | ⬜       |
 
@@ -209,6 +209,28 @@ provenance-tagged mineral library (44 endmembers incl. a silicate-glass
 endmember) and per-element X-ray/chemical data; the reference owns O/Br/I
 exclusion and normalized cation-vector construction. Registered as
 `minerals_default_v1`; users can supply their own.
+
+**S3d done — exploratory mineral matching.** `axiomm.analysis.mineralogy.match`
+ranks a quantified cluster against a mineral reference and returns **candidate
+matches with scores and evidence — never a validated identification.** It
+converts the cluster's cation mass fractions and every reference endmember to
+one common molar/element basis before scoring (so mass fractions are never
+compared to stoichiometric cation counts), keeps the measured structural
+elements F/S/Cl while excluding O, treats below-floor and unmeasured elements as
+*censored*, not zero, and refuses to present a sparse overlap as a confident
+match (a support-aware eligibility gate). Reliability is required by default;
+`exploratory_only` clusters are ranked only on an explicit opt-in that keeps its
+warning. The reference library is basis-audited (`minerals_default_v2`, with a
+reproducible derivation manifest). Where the observed chemistry falls outside
+the reference, the honest result is **abstention**, not a forced label.
+
+The stage-two pipeline now also runs, deterministically by default, on **real
+measured data**: a small pluggable `bruker_bcf` reader ingests a real EDS
+spectrum image into the neutral payload, and the full sequence (decomposition →
+clustering → cluster spectra → peaks) runs end to end. On out-of-reference
+chemistry it abstains, as designed. This is pipeline-execution evidence, not
+standards-based quantitative validation — which remains mandatory before any
+quantitative-accuracy or validated mineral-identification claim.
 
 **S3c-3 done — S3c complete.** The quantification **reliability gate**
 closes the glass/K review: a cluster mean is never automatically a
