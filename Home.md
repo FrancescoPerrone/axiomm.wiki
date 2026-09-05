@@ -49,6 +49,7 @@ APIs) is defined by the author and will be filled in as the package matures.
 | Reader / writer registry | ✅ Chunk 12 — `axiomm.io.converters.registry` with lazy-import factories (Phase 3.1) |
 | Plugin discovery (entry points) | ✅ Chunk 13 — `load_plugins()` discovers `axiomm.readers` / `axiomm.writers` entry points; broken plugins logged + skipped (Phase 3.2) |
 | Generic HDF5 schema-driven reader | ✅ Chunk 14 — `GenericHDF5MapReader` + `HDF5MapSchema` + `HDF5MapCalibration`; shared `hdf5_helpers` primitives (Phase 3.3) |
+| Bruker `.bcf` reader | ✅ `BrukerBCFReader` (registered `bruker_bcf`, auto-detected) — reads SEM/STEM-EDS spectrum images via RosettaSciIO/HyperSpy at the edge |
 | Calibration provenance + resolution ladder | ✅ Phase 4 (Chunks 15–19) — `CalibrationSource` / `ConversionMode` / `ResolvedValue`, named legacy preset, explicit `roi_limit_units` + `pixel_size_um` / `field_width_um`, default mode `generic`, per-value provenance on `signal.metadata.AXIOMM.calibration` |
 | **Stage two — analysis suite** | 🚧 in progress — S0 + decomposition + clustering + mineralogy reference + peaks + k-factors + Cliff-Lorimer quantification + reliability gate + exploratory mineral matching (S3d) done; the pipeline also runs on real EDS data. Reporting (S4) next. Not yet a single user-facing workflow — see [[Roadmap]] |
 | Public API          | Not yet stable — do not depend on internals                  |

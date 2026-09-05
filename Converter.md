@@ -17,6 +17,12 @@ a working end-to-end Python API:
   (spec §7; split per Phase 4 Chunk 17) — first concrete reader for
   XRM-map style HDF5 files, returning a neutral
   `AxiommSignalPayload`.
+- `BrukerBCFReader` — reads Bruker `.bcf` SEM/STEM-EDS spectrum images
+  (registered as `bruker_bcf`, auto-detected by `reader="auto"`), using
+  RosettaSciIO/HyperSpy at the edge. It maps axes by their true array
+  index and preserves the source metadata and provenance, producing the
+  same neutral `AxiommSignalPayload`, so `.bcf` files convert to `.hspy`
+  through the standard pipeline. HyperSpy stays an optional dependency.
 - `HyperSpyBuilder` + `validate_axes` (spec §8) — first concrete signal
   builder, turning a payload into a HyperSpy
   `Signal1D` / `Signal2D` / `BaseSignal` with correct axis labels and
@@ -78,11 +84,11 @@ in this order (spec §11.2):
 ### Reader auto-detection
 
 `reader="auto"` (the default) iterates the registered readers and picks
-the one whose `can_read(path)` returns `True`. Today only
-`XRMMapH5Reader` is registered, so `"auto"` always resolves to it on
-XRM-style files. When more readers are added (Phase 3), `"auto"` will
-fail explicitly with `ReaderDetectionError` if it can't pick exactly
-one — never silently guess.
+the one whose `can_read(path)` returns `True` — resolving to
+`XRMMapH5Reader` on XRM-style HDF5 and `BrukerBCFReader` on `.bcf`
+files. If more than one reader accepts a file, or none do, `"auto"`
+fails explicitly with `ReaderDetectionError` — it never silently
+guesses; pass `reader=<name>` to disambiguate.
 
 ### Lower-level: reader + builder without the writer
 
