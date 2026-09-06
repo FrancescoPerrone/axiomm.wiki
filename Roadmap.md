@@ -145,14 +145,17 @@ With the converter (stage one) complete, work has begun on the
 **analysis-tool suite**: the tools that turn a converted signal into
 decomposition, clustering, mineral labelling, and reports. These are
 extracted from the author's exploratory MELTS scripts and re-homed under
-`axiomm.analysis.*`, each independently runnable and composable into a
-user-defined `axiomm.pipeline`. Design:
+`axiomm.analysis.*`, each independently runnable and now tied together by a
+one-call front door, `axiomm.Pipeline`. Design:
 [`docs/specs/stage_two_analysis_tools_design.md`](https://github.com/FrancescoPerrone/axiomm/blob/main/docs/specs/stage_two_analysis_tools_design.md).
 
-> ⚠️ **Not yet user-runnable.** Stage two is at the foundations stage.
-> Only the shared substrate (S0) exists today; no analysis tool is
-> callable by end users yet. This section tracks progress; user guides
-> land as each tool becomes usable.
+> 🧭 **Start here: `axiomm.Pipeline`.** The analysis chain is now
+> runnable in one call — `from axiomm import Pipeline; Pipeline().run("map.bcf")`
+> — returning a single readable, saveable result; the individual tools
+> stay available for tuning a stage. A friendly UX layer is still to
+> come; see the pipeline quick start in the
+> [README](https://github.com/FrancescoPerrone/axiomm#quick-start--the-pipeline)
+> and [`docs/user/analysis.md`](https://github.com/FrancescoPerrone/axiomm/blob/main/docs/user/analysis.md).
 
 | #  | Chunk                                                                 | Status  |
 |----|-----------------------------------------------------------------------|---------|
@@ -165,8 +168,8 @@ user-defined `axiomm.pipeline`. Design:
 | S3c-2 | `quant.cliff_lorimer` — net intensities + k-factors → wt%        | ✅ done |
 | S3c-3 | `quant.reliability` — reliability gate (cluster means not auto-quantitative) | ✅ done |
 | S3d | `mineralogy.match` — exploratory mineral matching (candidate rankings) | ✅ done |
+| S5 | `axiomm.pipeline` — one-call front door composing the analysis chain  | ✅ done |
 | S4 | `reporting` — spectrum / phase-map / hub, and dataset validation      | ⬜ next  |
-| S5 | `axiomm.pipeline` — user-composed tool composition                    | ⬜       |
 | S6 | Second backends: UMAP, HDBSCAN                                         | ⬜       |
 
 **S0 done.** `axiomm.analysis` ships the shared substrate every tool
@@ -223,6 +226,21 @@ match (a support-aware eligibility gate). Reliability is required by default;
 warning. The reference library is basis-audited (`minerals_default_v2`, with a
 reproducible derivation manifest). Where the observed chemistry falls outside
 the reference, the honest result is **abstention**, not a forced label.
+
+**S5 done — the one-call front door.** `axiomm.Pipeline` composes the analysis
+chain — decomposition → clustering → cluster spectra → peaks → quantification →
+reliability → mineral matching — into a single object that reads like plain
+English: `from axiomm import Pipeline; result = Pipeline(beam_energy_kev=20).run("map.bcf")`.
+It hands back one `PipelineResult` with plainly-named views (`result.clusters`,
+`result.phase_map`, `result.summary()`) and a `save()`/`load` round-trip built
+on the existing strict, versioned adapters. It does as much as the data and
+settings allow and **skips honestly** — with no beam energy or reference it
+stops after clustering (recording a diagnostic), and a cluster whose chemistry
+falls outside the reference library is reported `"unresolved"` rather than
+mislabelled. It reads a file path (auto-detecting the reader) or an in-memory
+payload, and is deterministic under a fixed seed. Importing AXIOMM stays free of
+side effects — the front door loads lazily. This is the recommended entry point;
+a friendly UX layer builds on top of it next.
 
 The stage-two pipeline now also runs, deterministically by default, on **real
 measured data**: a small pluggable `bruker_bcf` reader ingests a real EDS

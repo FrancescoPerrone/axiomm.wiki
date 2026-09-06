@@ -3,13 +3,36 @@
 The `axiomm.analysis` package is a suite of small, independent tools for
 turning a converted spectrum-image signal into decomposition, clustering,
 per-line intensities, and quantitative composition. Each tool is **usable
-on its own** and the tools **compose by hand** — a single pipeline object
-and a command-line interface are not built yet.
+on its own**, and they are **tied together by a one-call front door**,
+`axiomm.Pipeline`.
 
 The full usage guide, with a runnable example and its real output for every
 tool, lives in the repository:
 **[`docs/user/analysis.md`](https://github.com/FrancescoPerrone/axiomm/blob/main/docs/user/analysis.md)**.
-This page is a short orientation with two representative examples.
+This page is a short orientation.
+
+## Start here — the pipeline
+
+You usually do not need to wire the tools together yourself:
+
+```python
+from axiomm import Pipeline
+
+result = Pipeline().run("map.bcf")               # clusters + mean spectra
+result = Pipeline(beam_energy_kev=20).run("map.bcf")   # + mineral identification
+
+print(result.summary())
+result.clusters      # one plain row per mineral group
+result.phase_map     # per-pixel mineral name (when minerals ran)
+result.save("out/")  # a self-describing folder you can reload
+```
+
+It runs the whole chain and **skips honestly** — no beam energy or
+reference means it stops after clustering; a cluster whose chemistry is
+outside the reference library comes back `"unresolved"` rather than
+mislabelled. Runnable demo:
+[`examples/pipeline_quickstart.py`](https://github.com/FrancescoPerrone/axiomm/blob/main/examples/pipeline_quickstart.py).
+The individual tools below are for running or tuning a single stage.
 
 ## Install
 

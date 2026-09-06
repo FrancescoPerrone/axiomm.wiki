@@ -11,8 +11,8 @@ APIs) is defined by the author and will be filled in as the package matures.
 ## Where to start
 
 - **[[Tools]]** — the list of tools currently available inside AXIOMM:
-  the converter, plus the stage-two **analysis** tools (usable standalone;
-  not yet a single workflow) — see [[Roadmap]].
+  the converter, plus the stage-two **analysis** tools (usable standalone
+  or through the one-call `axiomm.Pipeline` front door) — see [[Roadmap]].
 - **[[Converter]]** — what AXIOMM's converter tool is for, what it can do
   today, what it cannot yet do.
 - **[[Analysis]]** — the stage-two analysis tools (decomposition, clustering,
@@ -51,7 +51,7 @@ APIs) is defined by the author and will be filled in as the package matures.
 | Generic HDF5 schema-driven reader | ✅ Chunk 14 — `GenericHDF5MapReader` + `HDF5MapSchema` + `HDF5MapCalibration`; shared `hdf5_helpers` primitives (Phase 3.3) |
 | Bruker `.bcf` reader | ✅ `BrukerBCFReader` (registered `bruker_bcf`, auto-detected) — reads SEM/STEM-EDS spectrum images via RosettaSciIO/HyperSpy at the edge |
 | Calibration provenance + resolution ladder | ✅ Phase 4 (Chunks 15–19) — `CalibrationSource` / `ConversionMode` / `ResolvedValue`, named legacy preset, explicit `roi_limit_units` + `pixel_size_um` / `field_width_um`, default mode `generic`, per-value provenance on `signal.metadata.AXIOMM.calibration` |
-| **Stage two — analysis suite** | 🚧 in progress — S0 + decomposition + clustering + mineralogy reference + peaks + k-factors + Cliff-Lorimer quantification + reliability gate + exploratory mineral matching (S3d) done; the pipeline also runs on real EDS data. Reporting (S4) next. Not yet a single user-facing workflow — see [[Roadmap]] |
+| **Stage two — analysis suite** | 🚧 in progress — S0 + decomposition + clustering + mineralogy reference + peaks + k-factors + Cliff-Lorimer quantification + reliability gate + exploratory mineral matching (S3d) done, and now tied together by the one-call `axiomm.Pipeline` front door (S5), which also runs on real EDS data. Reporting (S4) and a UX layer next — see [[Roadmap]] |
 | Public API          | Not yet stable — do not depend on internals                  |
 | Licence             | PolyForm Noncommercial 1.0.0                                 |
 
