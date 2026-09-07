@@ -242,6 +242,15 @@ payload, and is deterministic under a fixed seed. Importing AXIOMM stays free of
 side effects — the front door loads lazily. This is the recommended entry point;
 a friendly UX layer builds on top of it next.
 
+**Each stage is selectable.** The dimensional-reduction and clustering stages
+are pluggable: `reduction=` and `clustering=` each accept a backend **name**, a
+constructed **instance**, or a `{"name": ..., **options}` **dict**, while `None`
+keeps the seeded PCA/GMM defaults — so the one-line call stays effortless and a
+pipeline can mirror the exact choices an analysis calls for. New backends
+register under a name and become selectable through the same fields with no
+pipeline change, which is the socket the planned **S6** backends (UMAP, HDBSCAN)
+plug into.
+
 The stage-two pipeline now also runs, deterministically by default, on **real
 measured data**: a small pluggable `bruker_bcf` reader ingests a real EDS
 spectrum image into the neutral payload, and the full sequence (decomposition →
