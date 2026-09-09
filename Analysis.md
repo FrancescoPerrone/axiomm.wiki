@@ -40,16 +40,16 @@ The individual tools below are for running or tuning a single stage.
 python -m pip install -e ".[analysis,quant]"
 ```
 
-`analysis` adds scikit-learn (decomposition, clustering); `quant` adds
-xraylib (theoretical k-factors). numpy is core. Optional libraries are
-imported lazily.
+`analysis` adds scikit-learn (decomposition, clustering — GMM and HDBSCAN);
+`umap` adds the UMAP backend; `quant` adds xraylib (theoretical k-factors).
+numpy is core. Optional libraries are imported lazily.
 
 ## Tools available today
 
 | Tool | Module | Does |
 |------|--------|------|
-| Decomposition | `axiomm.analysis.decomposition` | PCA of a spectrum-image → components + loadings |
-| Clustering | `axiomm.analysis.clustering` | Gaussian-mixture clustering of loadings; per-cluster mean spectra |
+| Decomposition | `axiomm.analysis.decomposition` | PCA (or UMAP) of a spectrum-image → components / embedding + loadings |
+| Clustering | `axiomm.analysis.clustering` | GMM or HDBSCAN clustering of loadings; per-cluster mean spectra |
 | Peak identification | `axiomm.analysis.peaks` | Background-subtracted net intensity per element line |
 | Mineralogy reference | `axiomm.analysis.mineralogy` | Provenance-tagged mineral library + element data |
 | k-factors | `axiomm.analysis.quant` | Theoretical Cliff-Lorimer k-factors (xraylib) |
