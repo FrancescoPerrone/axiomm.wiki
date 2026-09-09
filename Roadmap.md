@@ -169,8 +169,8 @@ one-call front door, `axiomm.Pipeline`. Design:
 | S3c-3 | `quant.reliability` — reliability gate (cluster means not auto-quantitative) | ✅ done |
 | S3d | `mineralogy.match` — exploratory mineral matching (candidate rankings) | ✅ done |
 | S5 | `axiomm.pipeline` — one-call front door composing the analysis chain  | ✅ done |
-| S4 | `reporting` — spectrum / phase-map / hub, and dataset validation      | ⬜ next  |
-| S6 | Second backends: UMAP, HDBSCAN                                         | ⬜       |
+| S4 | `reporting` — interactive per-run report (spectra, maps, tables)      | ✅ done · hub → UX |
+| S6 | Second backends: UMAP, HDBSCAN                                         | ✅ done |
 
 **S0 done.** `axiomm.analysis` ships the shared substrate every tool
 plugs into: an `AxiommAnalysisError` hierarchy, `Diagnostic` /
@@ -248,8 +248,18 @@ constructed **instance**, or a `{"name": ..., **options}` **dict**, while `None`
 keeps the seeded PCA/GMM defaults — so the one-line call stays effortless and a
 pipeline can mirror the exact choices an analysis calls for. New backends
 register under a name and become selectable through the same fields with no
-pipeline change, which is the socket the planned **S6** backends (UMAP, HDBSCAN)
+pipeline change, which is the socket the **S6** backends (UMAP, HDBSCAN)
 plug into.
+
+**S6 done — second backends.** Two alternatives now register alongside the
+defaults and are selectable through the same `reduction=` / `clustering=` fields:
+a density-based **HDBSCAN** clusterer (via scikit-learn's bundled `HDBSCAN`, no
+extra dependency — it discovers the number of clusters and carries unassigned
+pixels as noise) and a **UMAP** decomposer (the optional `umap-learn` extra, loaded
+lazily with a clear error when absent). Choosing HDBSCAN needs no cluster count;
+the pipeline only supplies `n_clusters` to fixed-count backends like GMM. This is
+the payoff of the pluggable-stage design: the algorithms plugged into the existing
+sockets with no change to the one-line call.
 
 The stage-two pipeline now also runs, deterministically by default, on **real
 measured data**: a small pluggable `bruker_bcf` reader ingests a real EDS
