@@ -251,6 +251,15 @@ register under a name and become selectable through the same fields with no
 pipeline change, which is the socket the **S6** backends (UMAP, HDBSCAN)
 plug into.
 
+**S4 done — reporting.** A finished run renders into a **single self-contained
+HTML report** — mean spectra with identified peak lines, the phase map, cluster
+tables, and (when the reduction kept ≥2 components) a reduction-embedding scatter
+coloured by cluster. Sections are conditional, so a run reports only the stages it
+ran. `result.report_html("report.html")` writes it (never silently overwriting);
+`result.workflow_html("workflow.html")` writes an auto-generated workflow figure of
+the tools used and how they connect, reconstructed from the run's provenance. The
+report model is headless (`render_report`); a friendlier UX layer for it comes next.
+
 **S6 done — second backends.** Two alternatives now register alongside the
 defaults and are selectable through the same `reduction=` / `clustering=` fields:
 a density-based **HDBSCAN** clusterer (via scikit-learn's bundled `HDBSCAN`, no

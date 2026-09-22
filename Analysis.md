@@ -24,6 +24,7 @@ result = Pipeline(beam_energy_kev=20).run("map.bcf")   # + mineral identificatio
 print(result.summary())
 result.clusters      # one plain row per mineral group
 result.phase_map     # per-pixel mineral name (when minerals ran)
+result.report_html("report.html")    # one self-contained, shareable HTML report
 result.save("out/")  # a self-describing folder you can reload
 ```
 
@@ -54,9 +55,26 @@ numpy is core. Optional libraries are imported lazily.
 | Mineralogy reference | `axiomm.analysis.mineralogy` | Provenance-tagged mineral library + element data |
 | k-factors | `axiomm.analysis.quant` | Theoretical Cliff-Lorimer k-factors (xraylib) |
 | Quantification | `axiomm.analysis.quant` | Net intensities + k-factors → element & oxide wt% |
+| Reporting | `axiomm.analysis.reporting` | Self-contained HTML report of a run + an auto-generated workflow figure |
 
 Every result object carries `provenance` (tool, backend, parameters) and
 `diagnostics` (structured warnings/notes).
+
+## Reporting a run
+
+A finished run turns into a **single self-contained HTML report** — spectra
+with identified peak lines, the phase map, cluster tables, and (when the
+reduction kept ≥2 components) a reduction-embedding scatter coloured by cluster.
+Sections are conditional: a stage that did not run contributes nothing.
+
+```python
+result.report_html("report.html")      # one shareable file; refuses to overwrite
+result.workflow_html("workflow.html")  # the tools used, and how they connect
+```
+
+Both refuse to overwrite an existing file unless `overwrite=True`. See the
+[full guide](https://github.com/FrancescoPerrone/axiomm/blob/main/docs/user/analysis.md#9-reporting--axiommanalysisreporting)
+for the headless `render_report` form and the on-demand 3-D embedding viewer.
 
 ## Example — peak net intensity
 

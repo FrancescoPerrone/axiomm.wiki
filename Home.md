@@ -51,7 +51,7 @@ APIs) is defined by the author and will be filled in as the package matures.
 | Generic HDF5 schema-driven reader | ✅ Chunk 14 — `GenericHDF5MapReader` + `HDF5MapSchema` + `HDF5MapCalibration`; shared `hdf5_helpers` primitives (Phase 3.3) |
 | Bruker `.bcf` reader | ✅ `BrukerBCFReader` (registered `bruker_bcf`, auto-detected) — reads SEM/STEM-EDS spectrum images via RosettaSciIO/HyperSpy at the edge |
 | Calibration provenance + resolution ladder | ✅ Phase 4 (Chunks 15–19) — `CalibrationSource` / `ConversionMode` / `ResolvedValue`, named legacy preset, explicit `roi_limit_units` + `pixel_size_um` / `field_width_um`, default mode `generic`, per-value provenance on `signal.metadata.AXIOMM.calibration` |
-| **Stage two — analysis suite** | 🚧 in progress — S0 + decomposition + clustering + mineralogy reference + peaks + k-factors + Cliff-Lorimer quantification + reliability gate + exploratory mineral matching (S3d) done, and now tied together by the one-call `axiomm.Pipeline` front door (S5), which also runs on real EDS data. Reporting (S4) and a UX layer next — see [[Roadmap]] |
+| **Stage two — analysis suite** | 🚧 in progress — S0 + decomposition + clustering + mineralogy reference + peaks + k-factors + Cliff-Lorimer quantification + reliability gate + exploratory mineral matching (S3d) done, and now tied together by the one-call `axiomm.Pipeline` front door (S5), which also runs on real EDS data. A self-contained HTML report + auto-generated workflow figure (S4) and second backends — UMAP, HDBSCAN (S6) — are in; a UX layer is next — see [[Roadmap]] |
 | Public API          | Not yet stable — do not depend on internals                  |
 | Licence             | PolyForm Noncommercial 1.0.0                                 |
 
