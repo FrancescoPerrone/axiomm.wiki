@@ -11,6 +11,14 @@ tool, lives in the repository:
 **[`docs/user/analysis.md`](https://github.com/FrancescoPerrone/axiomm/blob/main/docs/user/analysis.md)**.
 This page is a short orientation.
 
+> 🔬 **Quantification & mineral matching are exploratory and under scientific
+> recalibration.** A real-data run found a Ba Lα / Ti Kα line-overlap artifact (now
+> detected and handled) and the matcher now abstains when a candidate cannot explain
+> the observed composition. Quantification is an *uncorrected theoretical* estimate;
+> matches are *candidate rankings, not validated identifications*. Some phases need
+> **multi-energy acquisition** (planned, optional). See the
+> [Roadmap](https://github.com/FrancescoPerrone/axiomm/wiki/Roadmap).
+
 ## Start here — the pipeline
 
 You usually do not need to wire the tools together yourself:

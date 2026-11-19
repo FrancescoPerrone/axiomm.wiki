@@ -169,8 +169,24 @@ one-call front door, `axiomm.Pipeline`. Design:
 | S3c-3 | `quant.reliability` — reliability gate (cluster means not auto-quantitative) | ✅ done |
 | S3d | `mineralogy.match` — exploratory mineral matching (candidate rankings) | ✅ done |
 | S5 | `axiomm.pipeline` — one-call front door composing the analysis chain  | ✅ done |
-| S4 | `reporting` — interactive per-run report (spectra, maps, tables)      | ✅ done · hub → UX |
+| S4 | `reporting` — interactive per-run report (spectra, maps, tables, raw-map navigator) | ✅ done · hub → UX |
 | S6 | Second backends: UMAP, HDBSCAN                                         | ✅ done |
+| S7 | **Phase-map science recalibration** — line-overlap detection; honest matching (observation-coverage gate); quant stays exploratory | ✅ in progress |
+| S8 | **Multi-energy fusion** (N-energy quantification) — optional, general, pluggable | 🔭 planned |
+
+> 🔬 **Stage-two scientific recalibration (S7).** A real-data run surfaced a Ba Lα /
+> Ti Kα emission-line overlap that corrupted compositions; AXIOMM now detects
+> unresolvable line overlaps and the matcher **abstains when a candidate cannot
+> explain the observed composition.** Quantification remains an *uncorrected
+> theoretical* estimate and matches are *candidate rankings, not validated
+> identifications*. Record: the repo's `docs/dev/mineral_matching_bug_chain.md`.
+
+> 🔭 **Multi-energy fusion (S8, planned).** Some experiments image one region at
+> several excitation energies to cover a wider element range (e.g. a low energy for
+> light elements, higher for heavier). AXIOMM will optionally fuse such co-registered
+> maps so each element is measured from its best energy — **N-energy, optional,
+> pluggable**; single-energy stays the default. Design:
+> `docs/specs/stage_two_multi_energy_fusion_design.md`.
 
 **S0 done.** `axiomm.analysis` ships the shared substrate every tool
 plugs into: an `AxiommAnalysisError` hierarchy, `Diagnostic` /
