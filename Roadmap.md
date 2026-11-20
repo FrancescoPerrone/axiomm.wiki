@@ -171,15 +171,22 @@ one-call front door, `axiomm.Pipeline`. Design:
 | S5 | `axiomm.pipeline` — one-call front door composing the analysis chain  | ✅ done |
 | S4 | `reporting` — interactive per-run report (spectra, maps, tables, raw-map navigator) | ✅ done · hub → UX |
 | S6 | Second backends: UMAP, HDBSCAN                                         | ✅ done |
-| S7 | **Phase-map science recalibration** — line-overlap detection; honest matching (observation-coverage gate); quant stays exploratory | ✅ in progress |
+| S7 | **Phase-map science: honest recalibration + classification** — line-overlap detection; observation-coverage gate; per-pixel I0/dead-time normalization; a pluggable **classification policy** (species / family / unresolved); quant stays exploratory | ✅ in progress |
 | S8 | **Multi-energy fusion** (N-energy quantification) — optional, general, pluggable | 🔭 planned |
 
 > 🔬 **Stage-two scientific recalibration (S7).** A real-data run surfaced a Ba Lα /
 > Ti Kα emission-line overlap that corrupted compositions; AXIOMM now detects
 > unresolvable line overlaps and the matcher **abstains when a candidate cannot
-> explain the observed composition.** Quantification remains an *uncorrected
-> theoretical* estimate and matches are *candidate rankings, not validated
-> identifications*. Record: the repo's `docs/dev/mineral_matching_bug_chain.md`.
+> explain the observed composition.** Spectra are put on a *per incident photon*
+> footing by per-pixel I0 + dead-time normalization when the scalers are present.
+> And **how a cluster becomes a label is now a policy you choose**, kept separate
+> from the matching evidence: name a specific species when the match is clear, the
+> mineral **family** when species discrimination isn't supported, or **unresolved**
+> when the evidence is too weak — swappable (`classification=`) without re-running
+> the chemistry. Quantification remains an *uncorrected theoretical* estimate and
+> matches are *candidate rankings, not validated identifications*. Records:
+> `docs/dev/mineral_matching_bug_chain.md` and
+> `docs/specs/stage_two_S7_classification_design.md`.
 
 > 🔭 **Multi-energy fusion (S8, planned).** Some experiments image one region at
 > several excitation energies to cover a wider element range (e.g. a low energy for

@@ -39,7 +39,11 @@ result.save("out/")  # a self-describing folder you can reload
 It runs the whole chain and **skips honestly** — no beam energy or
 reference means it stops after clustering; a cluster whose chemistry is
 outside the reference library comes back `"unresolved"` rather than
-mislabelled. Runnable demo:
+mislabelled. How a cluster becomes a label is a **classification policy**
+you choose (`classification=`), kept separate from the matching evidence:
+by default it names a specific species only when the match is clear, the
+mineral **family** when species discrimination isn't supported, and
+**`unresolved`** when the evidence is too weak. Runnable demo:
 [`examples/pipeline_quickstart.py`](https://github.com/FrancescoPerrone/axiomm/blob/main/examples/pipeline_quickstart.py).
 The individual tools below are for running or tuning a single stage.
 

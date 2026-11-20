@@ -12,7 +12,7 @@ tool, its current state, and where to read more.
 | Tool       | Module                       | Status                  | Entry point                  | Documentation     |
 |------------|------------------------------|-------------------------|------------------------------|-------------------|
 | Converter  | `axiomm.io.converters`       | Phase 0 complete (pre-alpha) | `convert_file(input_path, …)` | **[[Converter]]** |
-| Analysis suite | `axiomm.analysis.*`      | In progress (tools usable standalone) | `decompose`, `cluster`, `NetIntensityMeasurer`, `compute_k_factors`, `quantify`, `match_minerals` | **[[Analysis]]** |
+| Analysis suite | `axiomm.analysis.*`      | In progress (tools usable standalone) | `decompose`, `cluster`, `NetIntensityMeasurer`, `compute_k_factors`, `quantify`, `match_minerals`, `classify_clusters` | **[[Analysis]]** |
 | Pipeline   | `axiomm.Pipeline`            | Available (one-call front door, pluggable stages) | `Pipeline(...).run("map.bcf")` | **[[Analysis]]** |
 | Reporting  | `axiomm.analysis.reporting`  | Available (HTML report + workflow figure) | `result.report_html(...)`, `result.workflow_html(...)` | **[[Analysis]]** |
 
